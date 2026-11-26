@@ -26,16 +26,20 @@ const LINE =
 const MIN_ENTRY_CHARS = 1;
 const MAX_ENTRY_CHARS = 200;
 
-if (
-  LINE.length < MIN_ENTRY_CHARS ||
-  LINE.length > MAX_ENTRY_CHARS ||
-  LINE.trim().length === 0 ||
-  LINE.includes('\n')
-) {
-  throw new Error(
-    `entry line must be ${MIN_ENTRY_CHARS}-${MAX_ENTRY_CHARS} characters, got ${LINE.length}`,
-  );
+function validateLine(line: string): void {
+  if (
+    line.length < MIN_ENTRY_CHARS ||
+    line.length > MAX_ENTRY_CHARS ||
+    line.trim().length === 0 ||
+    line.includes('\n')
+  ) {
+    throw new Error(
+      `entry line must be ${MIN_ENTRY_CHARS}-${MAX_ENTRY_CHARS} characters, got ${line.length}`,
+    );
+  }
 }
+
+validateLine(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
